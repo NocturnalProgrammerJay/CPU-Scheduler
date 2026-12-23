@@ -1,10 +1,35 @@
-# CPU-Scheduler Project
+# CPU Scheduler
 
-This project simulates the FCFS, SJF, and MLFQ scheduling algorithms for CPU scheduling. It was built using Python object-oriented programming in the PyCharm IDE.
+A Python simulation of three ways a computer decides which program runs next.
 
-The project aims to demonstrate the different algorithms' effectiveness in handling CPU scheduling tasks and their impact on the system's overall performance.
+**[Watch it as a race](https://jamarandrade-demos.netlify.app/cpu)**
 
-![MLFQ](https://user-images.githubusercontent.com/96387037/211724714-c02dc214-707a-4a27-9ae0-fc821e23a8bf.PNG)
+[![Race cars numbered 1 to 8 on a floodlit track, one for each program](images/demo.jpg)](https://jamarandrade-demos.netlify.app/cpu)
 
-![IMG_6667](https://user-images.githubusercontent.com/96387037/211724832-07ed5898-97f3-488d-8858-b11224080e3c.jpeg)
+## The three rules
 
+| Rule | How it picks |
+|---|---|
+| First come, first served | Whoever is first in line goes next |
+| Shortest job first | The quickest task goes next |
+| Multilevel feedback queue | Everyone gets a short turn, and long tasks move to a slower line |
+
+## Run it
+
+You need Python 3 and nothing else.
+
+```
+python3 main.py
+```
+
+For each rule, it asks for a time in milliseconds and shows what was running then. At the end, it compares all three on the same eight programs.
+
+## A known mistake
+
+The final table swaps two total times. First come, first served took 643 ms and shortest job first took 664 ms. It also undercounts the waiting time for feedback queues. The web demo shows the corrected numbers, and the code here is what I turned in.
+
+## About
+
+Built for my operating systems class in 2022. The [project report](Project1-JamarAndrade2022.docx) explains the design.
+
+![Diagram of the multilevel feedback queue](https://user-images.githubusercontent.com/96387037/211724714-c02dc214-707a-4a27-9ae0-fc821e23a8bf.PNG)
